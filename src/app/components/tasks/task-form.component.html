@@ -1,0 +1,25 @@
+<h2>{{ isEditMode ? 'Επεξεργασία Εργασίας' : 'Νέα Εργασία' }}</h2>
+
+<form (ngSubmit)="saveTask()">
+  <label>
+    Τίτλος:
+    <input [(ngModel)]="task.title" name="title" required />
+  </label>
+  <br /><br />
+
+  <label>
+    Περιγραφή:
+    <textarea [(ngModel)]="task.description" name="description"></textarea>
+  </label>
+  <br /><br />
+
+  <label>
+    <input type="checkbox" [(ngModel)]="task.completed" name="completed" />
+    Ολοκληρώθηκε
+  </label>
+  <br /><br />
+
+  <button type="submit">Αποθήκευση</button>
+</form>
+
+<p *ngIf="message" class="error">{{ message }}</p>

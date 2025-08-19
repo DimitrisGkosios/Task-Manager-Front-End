@@ -1,0 +1,17 @@
+<h2>Εγγραφή</h2>
+
+<form (ngSubmit)="register()" #registerForm="ngForm">
+  <label>
+    Όνομα χρήστη:
+    <input [(ngModel)]="username" name="username" required />
+  </label>
+  <br /><br />
+  <label>
+    Κωδικός:
+    <input type="password" [(ngModel)]="password" name="password" required />
+  </label>
+  <br /><br />
+  <button type="submit" [disabled]="!registerForm.form.valid">Εγγραφή</button>
+</form>
+
+<p>{{ message }}</p>

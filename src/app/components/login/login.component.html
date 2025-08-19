@@ -1,0 +1,14 @@
+<h2>Σύνδεση</h2>
+
+<form (ngSubmit)="login()">
+  <div>
+    <label>Όνομα χρήστη:</label>
+    <input type="text" [(ngModel)]="username" name="username" required />
+  </div>
+  <div>
+    <label>Κωδικός:</label>
+    <input type="password" [(ngModel)]="password" name="password" required />
+  </div>
+  <div *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</div>
+  <button type="submit">Σύνδεση</button>
+</form>
